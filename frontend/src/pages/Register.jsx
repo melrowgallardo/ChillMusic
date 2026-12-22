@@ -1,3 +1,4 @@
+import InstallApp from '../components/Common/InstallApp';
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -492,6 +493,7 @@ const Register = () => {
             Sign In
           </Link>
         </Typography>
+        <InstallApp />
       </Paper>
 
       {/* Notifications */}

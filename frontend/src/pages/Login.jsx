@@ -1,3 +1,4 @@
+import InstallApp from '../components/Common/InstallApp';
 import React, { useState } from 'react';
 import {
   Box,
@@ -383,6 +384,7 @@ const Login = () => {
                 Sign Up
               </Link>
             </Typography>
+            <InstallApp />
           </>
         ) : (
           /* RESET PASSWORD SCREEN */

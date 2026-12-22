@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useThemeMode } from '../../context/ThemeContext';
 import { usePlayer } from '../../context/PlayerContext';
+import InstallApp from '../Common/InstallApp';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -78,6 +79,7 @@ const Navbar = () => {
 
       {/* Right Controls */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexShrink: 0 }}>
+        <InstallApp compact />
         <Tooltip title={`Switch to ${mode === 'dark' ? 'Light' : 'Dark'} mode`}>
           <IconButton onClick={toggleTheme} sx={{ color: 'var(--text-secondary)' }}>
             {mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
