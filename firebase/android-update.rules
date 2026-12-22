@@ -1,0 +1,6 @@
+// Merge inside match /databases/{database}/documents in the existing rules.
+// This is a fragment, never deploy it as a replacement ruleset.
+match /app_config/android {
+  allow get: if true;
+  allow list, create, update, delete: if false;
+}

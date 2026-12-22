@@ -3,10 +3,23 @@ import { Box, Button, Paper, Typography } from '@mui/material';
 import Download from '@mui/icons-material/Download';
 import IosShare from '@mui/icons-material/IosShare';
 import { instructions } from '../platform';
-import release from '../android-release.json';
+import bundled from '../android-release.json';
+import { latestRelease } from '../updates/source';
 
 export default function MobileDownload({ os, onContinue }) {
   const android = os === 'Android';
+  const [release, setRelease] = React.useState(bundled);
+  React.useEffect(() => {
+    if (!android) return;
+    let active = true;
+    latestRelease().then(data => {
+      if (active && data.updateEnabled && data.latestVersionCode > bundled.versionCode) {
+        setRelease({ url: data.downloadUrl, bytes: data.apkSize, version: data.latestVersion,
+          minimumAndroid: data.minimumAndroid || bundled.minimumAndroid });
+      }
+    }).catch(() => { /* Offline or unavailable: keep the verified bundled link. */ });
+    return () => { active = false; };
+  }, [android]);
   return (
     <Box component="main" sx={{ minHeight: '100svh', display: 'grid', placeItems: 'center', p: 2 }}>
       <Paper className="glass-panel" sx={{ width: '100%', maxWidth: 420, p: { xs: 2.5, sm: 4 },

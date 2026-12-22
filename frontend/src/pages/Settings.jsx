@@ -4,6 +4,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useAuth } from '../context/AuthContext';
 import { usePlayer } from '../context/PlayerContext';
+import { UpdateSettings } from '../updates/Updates';
 import SettingsModal from '../components/Settings/SettingsModal';
 import LoadingSpinner from '../components/Common/LoadingSpinner';
 
@@ -124,6 +125,7 @@ export default function Settings() {
             EDIT SETTINGS
           </Button>
         </Box>
+        <UpdateSettings />
       </Paper>
 
       {isSettingsOpen && (

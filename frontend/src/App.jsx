@@ -19,6 +19,7 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import { Updates } from './updates/Updates';
 import MobileDownload from './pages/MobileDownload';
 import { native, platform, standalone } from './runtime';
 import { mobileEntry } from './platform';
@@ -50,7 +51,7 @@ function App() {
   }
   return (
     <ThemeProvider>
-      <AuthProvider>
+      <Updates><AuthProvider>
         <PlayerProvider>
           <OfflineProvider>
             <Router>
@@ -85,7 +86,7 @@ function App() {
             </Router>
           </OfflineProvider>
         </PlayerProvider>
-      </AuthProvider>
+      </AuthProvider></Updates>
     </ThemeProvider>
   );
 }

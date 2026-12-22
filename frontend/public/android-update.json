@@ -1,0 +1,17 @@
+{
+  "latestVersion": "1.0.1",
+  "latestVersionCode": 2,
+  "minimumSupportedVersionCode": 1,
+  "downloadUrl": "https://github.com/melrowgallardo/ChillMusic/releases/download/v1.0.1/ChillMusic-1.0.1.apk",
+  "releaseNotes": [
+    "Dedicated Android APK download page and native sign-in.",
+    "Device-aware installation options for iOS and desktop browsers."
+  ],
+  "releaseDate": "2026-12-22T13:44:32Z",
+  "apkSize": 3973507,
+  "apkSha256": "1280a0dd6eb96f781bd020afd75c1b24ea751dcf4f7cb60c898d262acc60d95c",
+  "forceUpdate": false,
+  "updateEnabled": true,
+  "minSdk": 24,
+  "minimumAndroid": "7.0"
+}
