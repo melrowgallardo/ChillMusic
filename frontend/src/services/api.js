@@ -1,6 +1,9 @@
 import axios from 'axios';
+import { native } from '../runtime';
 
 const getBaseUrl = () => {
+  if (native) return import.meta.env.VITE_API_BASE_URL || '/api';
+
   // 1. Check all standard Vite/Vercel environment variable names for API URL
   const envUrl = import.meta.env.VITE_API_URL ||
                  import.meta.env.VITE_API_BASE_URL ||
@@ -11,9 +14,8 @@ const getBaseUrl = () => {
   }
 
   // 2. Check Capacitor Native / Android WebView
-  const isCapacitorNative = typeof window !== 'undefined' && (window.Capacitor || window.location.protocol === 'capacitor:' || Boolean(window.AndroidBridge));
   const isAndroidWebView = typeof window !== 'undefined' && window.navigator && window.navigator.userAgent && window.navigator.userAgent.includes('Android');
-  const isLocalBrowser = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && !isCapacitorNative && !isAndroidWebView;
+  const isLocalBrowser = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && !isAndroidWebView;
   
   if (isLocalBrowser) {
     return 'http://127.0.0.1:8000/api';

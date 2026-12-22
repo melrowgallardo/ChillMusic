@@ -14,12 +14,17 @@ export function detectPlatform({ userAgentData, platform = '', userAgent = '', m
   return null
 }
 
+export function mobileEntry(os, { native, standalone, continued }) {
+  if (native || standalone || continued) return null
+  return ['Android', 'iPhone', 'iPad'].includes(os) ? os : null
+}
+
 export function instructions(os, agent = '') {
   if (os === 'iPad' || os === 'iPhone') {
     return 'Open ChillMusic in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.'
   }
   if (os === 'Android') {
-    return 'Open ChillMusic in Chrome. Tap ⋮, then Add to Home screen or Install app. Choose Install if offered and confirm.'
+    return 'Download the APK and open it from Downloads. If Android asks, allow this browser to install apps, then tap Install and Open. You can turn that permission off again afterward.'
   }
   if (os === 'macOS' && !/Chrome|Edg\//i.test(agent)) {
     return 'In Safari, choose File → Add to Dock, then click Add. If unavailable, try Chrome’s install icon in the address bar.'

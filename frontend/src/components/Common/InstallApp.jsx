@@ -1,13 +1,8 @@
 import React, { useState, useSyncExternalStore } from 'react';
 import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';
-import InstallMobile from '@mui/icons-material/InstallMobile';
 import InstallDesktop from '@mui/icons-material/InstallDesktop';
-import { detectPlatform, instructions } from '../../platform';
-
-const platform = detectPlatform(navigator);
-const mobile = ['Android', 'iPhone', 'iPad'].includes(platform);
-const native = window.Capacitor?.isNativePlatform?.() || Boolean(window.AndroidBridge);
-const standalone = window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)');
+import { instructions } from '../../platform';
+import { mobile, native, platform, standalone } from '../../runtime';
 let installed = false;
 let pendingPrompt;
 const changes = new EventTarget();
@@ -23,7 +18,7 @@ if (!native && platform) {
   standalone.addEventListener?.('change', notify);
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
-    pendingPrompt = event;
+    if (!mobile) pendingPrompt = event;
   });
   window.addEventListener('appinstalled', () => {
     installed = true;
@@ -41,7 +36,7 @@ export default function InstallApp({ compact = false }) {
   const hidden = useSyncExternalStore(subscribe, isInstalled);
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(platform);
-  if (hidden || !platform) return null;
+  if (hidden || mobile || !platform) return null;
 
   const label = 'Install on ' + platform;
   const showGuide = () => {
@@ -67,7 +62,7 @@ export default function InstallApp({ compact = false }) {
           sx={{ color: 'var(--text-primary)', fontWeight: 600, textTransform: 'none',
             borderRadius: 'var(--radius-full)', minWidth: 40, minHeight: 40, gap: 1 }}
         >
-          {mobile ? <InstallMobile fontSize="small" /> : <InstallDesktop fontSize="small" />}
+          <InstallDesktop fontSize="small" />
           <Box component="span" sx={{ display: compact ? { xs: 'none', md: 'inline' } : 'inline' }}>{label}</Box>
         </Button>
         {!mobile && (
@@ -92,7 +87,7 @@ export default function InstallApp({ compact = false }) {
           </Typography>
           <details>
             <summary style={{ cursor: 'pointer', color: 'var(--text-secondary)' }}>Other platforms</summary>
-            {['Android', 'iPhone', 'iPad', 'Windows', 'macOS', 'Linux'].map(os => (
+            {['Windows', 'macOS', 'Linux'].map(os => (
               <Button key={os} aria-pressed={os === selected} onClick={() => setSelected(os)}
                 sx={{ color: 'var(--text-primary)', textTransform: 'none', bgcolor: selected === os ? 'var(--accent-primary)' : 'transparent' }}>
                 {os}

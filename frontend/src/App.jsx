@@ -19,6 +19,9 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import MobileDownload from './pages/MobileDownload';
+import { native, platform, standalone } from './runtime';
+import { mobileEntry } from './platform';
 
 export const ProtectedRoute = () => {
   const { isAuthenticated, loading } = useAuth();
@@ -33,6 +36,18 @@ export const PublicOnlyRoute = () => {
 };
 
 function App() {
+  const [entry, setEntry] = React.useState(() => {
+    let continued = false;
+    try { continued = sessionStorage.getItem('chillmusic.web') === '1'; } catch { /* Private browsing */ }
+    return mobileEntry(platform, { native, standalone: standalone.matches || navigator.standalone, continued });
+  });
+  if (entry) {
+    const continueWeb = () => {
+      try { sessionStorage.setItem('chillmusic.web', '1'); } catch { /* The current view still works. */ }
+      setEntry(null);
+    };
+    return <ThemeProvider><MobileDownload os={entry} onContinue={continueWeb} /></ThemeProvider>;
+  }
   return (
     <ThemeProvider>
       <AuthProvider>

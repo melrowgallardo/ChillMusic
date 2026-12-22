@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectPlatform, instructions } from '../src/platform.js';
+import { detectPlatform, instructions, mobileEntry } from '../src/platform.js';
 
 for (const os of ['Windows', 'macOS', 'Linux', 'Android']) {
   test('Client Hints identify ' + os, () => {
@@ -31,4 +31,22 @@ test('Desktop Safari on iPad and Mac', () => {
   assert.equal(detectPlatform({ ...nav, maxTouchPoints: 0 }), 'macOS');
   assert.match(instructions('iPad'), /Add to Home Screen/);
   assert.match(instructions('macOS', nav.userAgent), /Add to Dock/);
+});
+
+for (const os of ['Android', 'iPad', 'iPhone']) {
+  test(os + ' enters once in browser only', () => {
+    assert.equal(mobileEntry(os, {}), os);
+    for (const flag of ['native', 'standalone', 'continued']) {
+      assert.equal(mobileEntry(os, { [flag]: true }), null);
+    }
+  });
+}
+test('desktop and unknown platforms keep the application', () => {
+  for (const os of ['Windows', 'macOS', 'Linux', null]) {
+    assert.equal(mobileEntry(os, {}), null);
+  }
+});
+test('Android instructions are APK only', () => {
+  assert.match(instructions('Android'), /APK/);
+  assert.doesNotMatch(instructions('Android'), /Home Screen|PWA/i);
 });

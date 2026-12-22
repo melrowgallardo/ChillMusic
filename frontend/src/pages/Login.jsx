@@ -1,3 +1,4 @@
+import { native } from '../runtime';
 import InstallApp from '../components/Common/InstallApp';
 import React, { useState } from 'react';
 import {
@@ -296,33 +297,35 @@ const Login = () => {
               </Alert>
             )}
 
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={handleGoogleAuth}
-              disabled={loading}
-              startIcon={<GoogleIcon />}
-              sx={{
-                py: 1.2,
-                borderColor: 'var(--border-color)',
-                color: 'var(--text-primary)',
-                fontWeight: 600,
-                fontSize: '0.95rem',
-                borderRadius: 'var(--radius-md)',
-                textTransform: 'none',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                '&:hover': {
-                  borderColor: 'var(--accent-primary)',
-                  backgroundColor: 'rgba(124, 58, 237, 0.08)',
-                },
-              }}
-            >
-              Continue with Google
-            </Button>
+            {!native && <>
+              <Button
+                fullWidth
+                variant="outlined"
+                onClick={handleGoogleAuth}
+                disabled={loading}
+                startIcon={<GoogleIcon />}
+                sx={{
+                  py: 1.2,
+                  borderColor: 'var(--border-color)',
+                  color: 'var(--text-primary)',
+                  fontWeight: 600,
+                  fontSize: '0.95rem',
+                  borderRadius: 'var(--radius-md)',
+                  textTransform: 'none',
+                  backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                  '&:hover': {
+                    borderColor: 'var(--accent-primary)',
+                    backgroundColor: 'rgba(124, 58, 237, 0.08)',
+                  },
+                }}
+              >
+                Continue with Google
+              </Button>
 
-            <Divider sx={{ width: '100%', color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>
-              OR
-            </Divider>
+              <Divider sx={{ width: '100%', color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>
+                OR
+              </Divider>
+            </>}
 
             <form onSubmit={handleSubmitLogin} style={{ width: '100%' }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
